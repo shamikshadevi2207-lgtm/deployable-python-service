@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    container_name: deployable-python-service
+    ports:
+      - "8000:8000"
+    environment:
+      SERVICE_NAME: Deployable Python Service
+      LOG_LEVEL: INFO
+      API_KEY: ${API_KEY:-}
+    restart: unless-stopped
